@@ -38,7 +38,7 @@ graph as the CLI, hosted on Amazon Bedrock AgentCore Runtime.
 | Piece | File(s) | Status |
 |---|---|---|
 | Market data layer: the only code that knows yfinance; validates tickers, 60s cache, 10s timeout | `market_data.py` | done (slice 1) |
-| 8 tools: `search_ticker`, `get_stock_price`, `get_price_history`, `get_company_profile`, `get_earnings`, `get_news`, `get_market_overview`, `search_sec_filings` | `tools.py` | done |
+| 10 tools: `search_ticker`, `get_stock_price`, `get_price_history`, `get_company_profile`, `get_earnings`, `get_news`, `get_market_overview`, `get_financials`, `search_sec_filings`, `calculate` | `tools.py` | done |
 | Agent graph, nodes, prompt, model | `graph.py`, `nodes.py`, `prompts.py`, `model.py` | done; prompt updated for sidebar use |
 | AgentCore entrypoint that streams the graph's output | `app.py` | done (slice 2), runs locally |
 | ARM64 container + runtime + Cognito | `Dockerfile`, `infra/deploy.sh`, `invoke.sh`, `teardown.sh` | done (slice 3): deployed, READY, rejects calls without a valid token |
@@ -72,6 +72,12 @@ graph as the CLI, hosted on Amazon Bedrock AgentCore Runtime.
 - [ADR-0004](decisions/0004-tauri-desktop-app.md): Tauri desktop app sharing the extension's UI through `platform.ts`
 - [ADR-0005](decisions/0005-traceable-numbers.md): traceable numbers: SEC XBRL figures, a calculator tool, and a verify node
 - [ADR-0006](decisions/0006-scored-evals-in-ci.md): scored evals with FinanceBench, run in GitHub Actions through OIDC
+- [ADR-0007](decisions/0007-prompt-caching-and-answer-structure.md): prompt caching, and a fixed shape for answers
+- [ADR-0008](decisions/0008-page-context.md): page context from the browser tab beside the sidebar
+- [ADR-0009](decisions/0009-ship-with-financebench-variance.md): ship c2b51a9 with two FinanceBench misses judged as model variance
+- [ADR-0010](decisions/0010-filings-search-any-company.md): filings search for any company: section chunks, reranking, and live EDGAR
+- [ADR-0011](decisions/0011-upstream-outages-in-evals.md): score cases failed by an upstream outage apart from failures
+- [ADR-0012](decisions/0012-ship-12b34c9-with-nvda-link-variance.md): ship 12b34c9 with one behavior miss judged as model variance
 - Diagram: [`architecture.excalidraw`](architecture.excalidraw) (open at excalidraw.com)
 
 ## Security and data

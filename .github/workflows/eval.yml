@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       suite:
-        description: "behavior (16 cases), financebench (48 questions), or all"
+        description: "behavior (18 cases), financebench (48 questions), or all"
         type: choice
         options: [all, behavior, financebench]
         default: all

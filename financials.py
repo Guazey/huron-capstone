@@ -12,7 +12,7 @@ Foreign filers that report under IFRS (20-F) have no us-gaap facts and return No
 import os
 import time
 from datetime import date
-from typing import Literal, get_args
+from typing import Literal
 
 import requests
 
@@ -31,7 +31,6 @@ Metric = Literal[
     "total_assets", "accounts_payable", "current_liabilities", "total_liabilities",
     "long_term_debt", "stockholders_equity",
 ]
-METRICS = get_args(Metric)
 DEFAULT_METRICS: tuple[Metric, ...] = ("revenue", "net_income", "eps_diluted", "operating_cash_flow")
 PeriodType = Literal["annual", "quarterly"]
 
@@ -241,7 +240,8 @@ def _tags_for(us_gaap: dict, metric: str) -> list[tuple[str, str, list[dict]]]:
     Order matters when a company reports two of them for the same period:
     AMD files both DepreciationDepletionAndAmortization ($167M, the cash
     flow line) and Depreciation ($94M, one part of it). The more complete
-    concept is listed first and wins; later tags only fill periods it lacks.
+    concept is listed first and wins; later tags only fill periods it lacks
+    (for LARGEST_IS_TOTAL metrics, get_financials keeps the largest instead).
     """
     found = []
     for tag in CONCEPTS[metric]:

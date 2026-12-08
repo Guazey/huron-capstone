@@ -22,7 +22,7 @@ graph.add_edge("tools", "agent")
 # A final answer is only final once its figures check out (verify.py).
 graph.add_conditional_edges("verify", after_verify, {"agent": "agent", "end": END})
 
-# Stateless: each invoke starts from the messages it's given (CLI, eval).
+# Stateless: each invoke starts from the messages it's given (CLI).
 app = graph.compile()
 
 

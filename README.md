@@ -87,7 +87,7 @@ Each Python file does one job, and most can be run on their own
 | `graph.py`, `nodes.py`, `state.py` | The LangGraph loop: call the model, run the tools it asked for, repeat, then check the answer's figures |
 | `verify.py` | Pulls each figure out of an answer and matches it against the tool results, allowing honest rounding |
 | `prompts.py`, `model.py` | The system prompt; the Bedrock model with timeouts, retries, and `max_tokens` |
-| `tools.py` | The 8 tools above |
+| `tools.py` | The 10 tools above |
 | `market_data.py` | The only code that talks to yfinance: ticker validation, 60s cache, cleaning third-party text |
 | `financials.py` | The only code that talks to the SEC's XBRL API: picks each metric's tag, deduplicates restated periods, names fiscal periods from the filing |
 | `calculator.py` | Safe arithmetic: parses the expression and evaluates only numbers, operators, and a few functions (never `eval`) |
@@ -152,7 +152,7 @@ up: losing the key means installed copies can't update to anything newer.
 Every change to the prompt, model, tools, or graph is measured, not eyeballed.
 Two suites run against the real model and data:
 
-- **behavior** (16 cases): right tool, no invented numbers or links, sources
+- **behavior** (18 cases): right tool, no invented numbers or links, sources
   cited, follow-ups, prompt injection, refusing advice, SEC figures, math,
   fiscal labels. Scored by category.
 - **financebench** (48 questions): the numeric questions from
