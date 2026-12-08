@@ -45,7 +45,7 @@ Design and decisions: [`docs/architecture.md`](docs/architecture.md), [`docs/dec
 | `search_sec_filings` | Passages from 10-K/10-Q filings (risks, strategy, IPO details), with their section and a link to the passage, for any US filer |
 | `calculate` | Growth rates, margins, differences: arithmetic done by code, never in the model's head |
 
-Every tool result carries the exact page it came from. Answers end with a
+Every data tool result carries the exact page it came from. Answers end with a
 Sources line, and the panel only makes those tool-returned links clickable.
 
 **Every figure is checked before the answer is final.** A `verify` step in the
